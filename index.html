@@ -1,0 +1,637 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Kyle Waldrop | Beats</title>
+<style>
+:root{
+  --desk:#008080; --face:#c0c0c0; --hi:#ffffff; --shade:#808080; --dark:#000;
+  --title1:#000080; --title2:#1084d0; --text:#000; --paper:#fff; --link:#0000ee;
+  box-sizing:border-box; padding-top:env(safe-area-inset-top,0px); padding-bottom:env(safe-area-inset-bottom,0px);
+}
+@media (prefers-color-scheme:dark){
+  :root:not([data-theme="light"]){--desk:#003a3a;--face:#9a9a9a;--paper:#f2f2f2;--title1:#00005a;--title2:#0a5a96}
+}
+:root[data-theme="dark"]{--desk:#003a3a;--face:#9a9a9a;--paper:#f2f2f2;--title1:#00005a;--title2:#0a5a96}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--desk);color:var(--text);font:14px/1.45 Tahoma,Verdana,"Segoe UI",sans-serif;padding-bottom:44px}
+main{max-width:860px;margin:0 auto;padding:14px 10px;display:grid;grid-template-columns:minmax(0,1fr);gap:18px}
+.win{background:var(--face);border:2px solid;border-color:var(--hi) var(--dark) var(--dark) var(--hi);box-shadow:inset -1px -1px var(--shade),inset 1px 1px #dfdfdf}
+.bar{background:linear-gradient(90deg,var(--title1),var(--title2));color:#fff;font-weight:bold;padding:3px 4px 3px 8px;display:flex;justify-content:space-between;align-items:center;margin:2px}
+.bar b{display:flex;gap:2px}
+.bar i{font-style:normal;background:var(--face);color:#000;width:18px;height:16px;line-height:13px;text-align:center;font-size:11px;border:2px solid;border-color:var(--hi) var(--dark) var(--dark) var(--hi)}
+.menu{padding:2px 8px;border-bottom:1px solid var(--shade);font-size:13px}
+.menu span{margin-right:14px}
+.body{padding:12px}
+.inset{background:var(--paper);border:2px solid;border-color:var(--shade) var(--hi) var(--hi) var(--shade);box-shadow:inset 1px 1px var(--dark);padding:12px}
+h1{font:bold 30px/1.1 "Courier New",Courier,monospace;margin:0 0 6px;letter-spacing:-1px}
+h2{font-size:15px;margin:0 0 6px}
+p{margin:0 0 8px}
+a{color:var(--link)}
+.btn{display:inline-block;background:var(--face);color:#000;font:13px Tahoma,Verdana,sans-serif;text-decoration:none;padding:3px 12px;cursor:pointer;border:2px solid;border-color:var(--hi) var(--dark) var(--dark) var(--hi);box-shadow:inset -1px -1px var(--shade)}
+.btn:active{border-color:var(--dark) var(--hi) var(--hi) var(--dark);box-shadow:inset 1px 1px var(--shade)}
+.btn:focus-visible,a:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-visible{outline:1px dotted #000;outline-offset:-4px}
+.btn:focus-visible{outline-color:#000}
+.scroll{overflow-x:auto}
+table{border-collapse:collapse;width:100%;min-width:560px;color:#000}
+th{background:var(--face);text-align:left;padding:3px 8px;border:2px solid;border-color:var(--hi) var(--shade) var(--shade) var(--hi);font-weight:normal}
+td{padding:5px 8px;border-bottom:1px dotted var(--shade);white-space:nowrap}
+tr.on td{background:var(--title1);color:#fff}
+.status{padding:3px 8px;font-size:12px;border:2px solid;border-color:var(--shade) var(--hi) var(--hi) var(--shade);margin:0 12px 12px}
+.tiers{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:10px}
+.tier{background:var(--paper);border:2px solid;border-color:var(--shade) var(--hi) var(--hi) var(--shade);padding:10px;color:#000}
+.tier .price{font:bold 22px "Courier New",monospace}
+.tier ul{margin:6px 0 0;padding-left:18px}
+label{display:block;margin:0 0 8px}
+input,textarea,select{display:block;width:100%;font:14px Tahoma,Verdana,sans-serif;padding:4px;margin-top:2px;background:#fff;color:#000;border:2px solid;border-color:var(--shade) var(--hi) var(--hi) var(--shade)}
+.task{position:fixed;left:0;right:0;bottom:0;background:var(--face);border-top:2px solid var(--hi);display:flex;align-items:center;gap:6px;padding:3px 4px calc(3px + env(safe-area-inset-bottom,0px));z-index:20}
+.task .btn{font-weight:bold}
+.clock{margin-left:auto;padding:3px 10px;border:2px solid;border-color:var(--shade) var(--hi) var(--hi) var(--shade);font-size:12px;color:#000}
+.np{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:12px;color:#000}
+#start{display:none;position:fixed;left:2px;bottom:calc(40px + env(safe-area-inset-bottom,0px));background:var(--face);border:2px solid;border-color:var(--hi) var(--dark) var(--dark) var(--hi);width:210px;z-index:30;padding:3px 3px 3px 28px;background-image:linear-gradient(0deg,var(--title1),var(--title2));background-size:24px 100%;background-repeat:no-repeat;background-color:var(--face)}
+#start.open{display:block}
+#start a{display:block;color:#000;text-decoration:none;padding:7px 8px;background:var(--face)}
+#start a:hover,#start a:focus-visible{background:var(--title1);color:#fff}
+#sent{display:none;margin-top:8px}
+input[type=range]{border:0;padding:0;background:none;margin:10px 0}
+.big{font:bold 28px "Courier New",monospace;margin:4px 0}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0}
+.bar i{cursor:pointer;user-select:none}
+.bar i:active{border-color:var(--dark) var(--hi) var(--hi) var(--dark)}
+.win.min{display:none}
+.win.closed>:not(.bar){display:none}
+.win.max{position:fixed;top:env(safe-area-inset-top,0px);left:0;right:0;bottom:calc(40px + env(safe-area-inset-bottom,0px));z-index:15;overflow:auto;margin:0}
+.win.max.closed{bottom:auto}
+.win.max .bar{position:sticky;top:0;z-index:2}
+.tabs{display:flex;gap:4px;min-width:0;overflow:hidden}
+body.locked{overflow:hidden}
+#lock{position:fixed;top:0;right:0;bottom:0;left:0;z-index:100;background:var(--desk);display:flex;align-items:center;justify-content:center;overflow:hidden;padding:16px}
+#lock.off{display:none}
+.tape{position:absolute;left:-10%;width:120%;height:44px;display:flex;align-items:center;white-space:nowrap;overflow:hidden;box-shadow:0 5px 9px rgba(0,0,0,.45),0 1px 2px rgba(0,0,0,.5)}
+.tape::after{content:"";position:absolute;top:0;right:0;bottom:0;left:0;background:linear-gradient(180deg,rgba(255,255,255,.14),rgba(0,0,0,.1));pointer-events:none}
+.tape.s{background:repeating-linear-gradient(-45deg,#ffd200 0 26px,#161616 26px 52px);top:18%;transform:rotate(-7deg)}
+.tape.t{background:#ffd200;color:#161616;font:900 23px/1 "Arial Black","Helvetica Neue",Helvetica,Arial,sans-serif;letter-spacing:3px;top:76%;transform:rotate(6deg)}
+.tape.s.b{top:84%;transform:rotate(-4deg)}
+.tape.t.a{top:10%;transform:rotate(5deg)}
+@media (max-width:560px){.tape.t{font-size:16px;letter-spacing:2px}}
+.lockwin{position:relative;z-index:2;width:100%;max-width:340px}
+.lockwin .body{text-align:center}
+.lockwin input{text-align:center;font:bold 22px "Courier New",monospace;letter-spacing:8px;margin:8px 0}
+#lerr{min-height:18px;color:#a00000;font-size:13px;margin:0 0 6px}
+html{-webkit-text-size-adjust:100%}
+body{-webkit-tap-highlight-color:transparent;padding-bottom:calc(44px + env(safe-area-inset-bottom,0px))}
+.btn,input,textarea,select,button{-webkit-appearance:none;appearance:none;border-radius:0;touch-action:manipulation}
+input,textarea,select{font-size:16px}
+input[type=range]{-webkit-appearance:auto;appearance:auto}
+#lock{overscroll-behavior:contain}
+.win.max{-webkit-overflow-scrolling:touch;overscroll-behavior:contain}
+@media (hover:none){#start a:hover{background:var(--face);color:#000}}
+@media (pointer:coarse){.bar i{width:30px;height:26px;line-height:22px;font-size:15px}.btn{padding:8px 16px;font-size:15px}.task .btn{padding:6px 12px}#start a{padding:12px 8px;font-size:15px}.clock{padding:6px 10px}}
+.win{min-width:0;max-width:100%}
+.sub{display:none}
+@media (max-width:560px){
+main{padding:10px 6px;gap:12px}
+.body{padding:8px}.inset{padding:10px}
+h1{font-size:26px}
+table{min-width:0}
+th:nth-child(2),td:nth-child(2),th:nth-child(4),td:nth-child(4),th:nth-child(5),td:nth-child(5){display:none}
+th,td{padding:5px}
+td{white-space:normal}
+td .btn{padding:6px 9px;font-size:14px}
+.sub{display:block;font-size:11px;opacity:.75}
+}
+td .btn{width:62px;padding-left:0;padding-right:0;text-align:center}
+.tools{display:flex;gap:6px;flex-wrap:wrap;padding:6px 8px;border-bottom:1px solid var(--shade)}
+.tools input,.tools select{display:inline-block;width:auto;flex:1;min-width:110px;margin:0;padding:3px}
+.mq{overflow:hidden;white-space:nowrap;background:#000;color:#0f0;font:13px "Courier New",monospace;padding:3px 0;margin:0 0 10px}
+.mq span{display:inline-block;padding-left:100%;animation:mq 20s linear infinite}
+@keyframes mq{to{transform:translateX(-100%)}}
+@media (prefers-reduced-motion:reduce){.mq span{animation:none;padding-left:6px}}
+details{background:var(--paper);border:2px solid;border-color:var(--shade) var(--hi) var(--hi) var(--shade);padding:6px 10px;margin:0 0 6px;color:#000}
+summary{cursor:pointer;font-weight:bold}
+.was{text-decoration:line-through;color:#666}
+.desk{display:grid;grid-template-columns:repeat(auto-fit,minmax(74px,1fr));gap:4px}
+.ico{display:flex;flex-direction:column;align-items:center;gap:4px;padding:6px 2px;color:#fff;text-decoration:none;font-size:12px;text-align:center;text-shadow:1px 1px 0 #000;border:1px dotted transparent}
+.ico:active,.ico:focus-visible{background:var(--title1);border-color:#fff;outline:none}
+@keyframes fl{0%,60%{filter:brightness(1.7)}100%{filter:none}}
+.win.flash .bar{animation:fl .9s}
+.ampb{background:#1b1b1b;padding:10px}
+.lcd{background:#000;color:#3f3;font:14px "Courier New",monospace;padding:6px 8px;margin-bottom:6px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;border:2px solid;border-color:var(--shade) var(--hi) var(--hi) var(--shade)}
+.viz{display:flex;align-items:flex-end;gap:2px;height:40px;background:#000;padding:3px;margin-bottom:8px}
+.viz i{flex:1;background:linear-gradient(#f33,#ee3 45%,#3e3);height:6%;transition:height .12s}
+.ctl{display:flex;gap:6px;align-items:center}
+.ctl .btn{padding:6px 10px;min-width:46px;text-align:center}
+.ctl input{margin:0;flex:1;min-width:60px}
+.mu{padding:3px 8px}
+.pl{display:flex;flex:1;min-width:0;align-items:center;gap:4px;padding:2px;border:2px solid;border-color:var(--shade) var(--hi) var(--hi) var(--shade)}
+.pl .np{background:#000;color:#3f3;font:12px "Courier New",monospace;padding:5px 6px;border:2px solid;border-color:var(--shade) var(--hi) var(--hi) var(--shade)}
+#ar svg{transition:transform .15s}
+#ar.open svg{transform:rotate(180deg)}
+.ampp{display:none;position:absolute;left:0;right:0;bottom:100%;height:50vh;height:50dvh;min-height:240px;flex-direction:column;gap:8px;padding:10px;background:#1b1b1b;border-top:2px solid var(--hi);box-shadow:0 -3px 0 var(--shade)}
+.ampp.open{display:flex}
+.pls{flex:1;min-height:0;overflow:auto;background:#000;border:2px solid;border-color:var(--shade) var(--hi) var(--hi) var(--shade)}
+.pls button{display:block;width:100%;text-align:left;background:none;border:0;color:#3f3;font:13px "Courier New",monospace;padding:7px 8px;cursor:pointer}
+.pls button.on{background:#0a3a0a;color:#fff}
+.pop{display:none;position:fixed;z-index:60;top:50%;left:50%;width:min(320px,90vw);transform:translate(-50%,-50%);box-shadow:inset -1px -1px var(--shade),inset 1px 1px #dfdfdf,4px 4px 0 rgba(0,0,0,.4)}
+.pop.show{display:block}
+.code{border:2px dashed #000;background:#fff7c2;color:#000;text-align:center;font:bold 26px "Courier New",monospace;letter-spacing:3px;padding:8px;margin:8px 0}
+.task .tb{max-width:120px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-weight:normal}
+
+[hidden]{display:none!important}
+.ctl{flex-wrap:wrap}
+#rows tr{-webkit-touch-callout:none;-webkit-user-select:none;user-select:none}
+.toast{display:none;position:fixed;left:50%;bottom:calc(60px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);z-index:90;background:#000;color:#fff;padding:6px 12px;font-size:13px;border:2px solid #fff;max-width:90vw;text-align:center}
+.toast.show{display:block}
+.ctxm{display:none;position:fixed;z-index:80;min-width:160px;background:var(--face);border:2px solid;border-color:var(--hi) var(--dark) var(--dark) var(--hi);box-shadow:3px 3px 0 rgba(0,0,0,.4);padding:2px}
+.ctxm.show{display:block}
+.ctxm button{display:block;width:100%;text-align:left;background:var(--face);color:#000;border:0;font:14px Tahoma,Verdana,sans-serif;padding:10px 14px;cursor:pointer}
+.ctxm button:hover,.ctxm button:focus-visible{background:var(--title1);color:#fff}
+.prog{height:20px;border:2px solid;border-color:var(--shade) var(--hi) var(--hi) var(--shade);background:#fff;padding:2px}
+.prog i{display:block;height:100%;width:0;background:repeating-linear-gradient(90deg,var(--title1) 0 10px,transparent 10px 13px)}
+.dm{display:grid;grid-template-columns:52px repeat(8,minmax(0,1fr));gap:4px;align-items:center}
+.dm .l{font-size:12px;color:#000}
+.dm .p{height:40px;padding:0;border:2px solid;border-color:var(--hi) var(--dark) var(--dark) var(--hi);background:var(--face);cursor:pointer}
+.dm .p.on{background:#2aa02a;border-color:var(--dark) var(--hi) var(--hi) var(--dark)}
+.dm .p.now{outline:3px solid #c00000;outline-offset:-3px}
+.wp{display:grid;grid-template-columns:repeat(auto-fit,minmax(90px,1fr));gap:8px}
+.wp button{height:64px;border:2px solid;border-color:var(--hi) var(--dark) var(--dark) var(--hi);color:#fff;font:bold 13px Tahoma,Verdana,sans-serif;text-shadow:1px 1px 0 #000;cursor:pointer}
+.wp button[aria-pressed="true"]{border-color:var(--dark) var(--hi) var(--hi) var(--dark);outline:2px dotted #fff;outline-offset:-6px}
+.kit{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:8px 0;border-bottom:1px dotted var(--shade);color:#000}
+.kit b{display:block}
+.kit .btn{width:62px;padding-left:0;padding-right:0;text-align:center;flex:none}
+.rv{margin:0 0 8px;padding:6px 10px;border-left:4px solid var(--title1);background:var(--paper);color:#000}
+.gal{display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:6px}
+.gal img{width:100%;height:110px;object-fit:cover;border:2px solid;border-color:var(--shade) var(--hi) var(--hi) var(--shade)}
+</style>
+</head>
+<body class="locked">
+<main id="mainc" inert>
+<nav class="desk" aria-label="Desktop icons">
+  <a class="ico" href="#beats"><svg width="32" height="32" viewBox="0 0 32 32" aria-hidden="true"><path d="M2 8h10l3 3h15v17H2z" fill="#f2c200" stroke="#000" stroke-width="1.5"/></svg><span>My Beats</span></a>
+  <a class="ico" href="#" id="icoamp"><svg width="32" height="32" viewBox="0 0 32 32" aria-hidden="true"><rect x="3" y="5" width="26" height="22" fill="#222" stroke="#000" stroke-width="1.5"/><path d="M8 22v-5M13 22v-10M18 22v-7M23 22v-12" stroke="#3e3" stroke-width="3"/></svg><span>Amp</span></a>
+  <a class="ico" href="#course"><svg width="32" height="32" viewBox="0 0 32 32" aria-hidden="true"><rect x="3" y="3" width="26" height="26" fill="#1a3a9a" stroke="#000" stroke-width="1.5"/><rect x="8" y="3" width="15" height="9" fill="#ddd"/><rect x="9" y="18" width="14" height="11" fill="#fff"/></svg><span>Free Course</span></a>
+  <a class="ico" href="#contact"><svg width="32" height="32" viewBox="0 0 32 32" aria-hidden="true"><rect x="3" y="7" width="26" height="18" fill="#fff" stroke="#000" stroke-width="1.5"/><path d="M3 7l13 11L29 7" fill="none" stroke="#000" stroke-width="1.5"/></svg><span>Contact</span></a>
+</nav>
+
+<section class="win" id="welcome">
+  <div class="bar"><span>Welcome.exe</span><b><i>_</i><i>&#9633;</i><i>x</i></b></div>
+  <div class="body">
+    <div class="inset">
+      <h1>Kyle Waldrop</h1>
+      <p><b>Producer. Trap, drill, boom bap, R&amp;B and lo-fi type beats.</b></p>
+      <p>Browse the catalog, play a preview, and lease a beat today. Every purchase comes with a license and tagged-free files.</p>
+      <a class="btn" href="#beats">Open Beats</a> <a class="btn" href="#contact">Book a session</a> <a class="btn" href="#display">Wallpaper</a>
+    </div>
+  </div>
+</section>
+
+<section class="win" id="botw">
+  <div class="bar"><span>Beat_of_the_Day.exe</span><b><i>_</i><i>&#9633;</i><i>x</i></b></div>
+  <div class="body"><div class="inset">
+    <h2 id="bdt">Beat of the Day</h2>
+    <p id="bdd"></p>
+    <p>Basic Lease <span class="was">$10</span> <b>$5</b> today only. New beat in <b id="bdc" style="font-family:'Courier New',monospace">--:--:--</b></p>
+    <a class="btn" id="bdp" href="#" target="_blank" rel="noopener">Play</a> <a class="btn buy" id="bdb" href="#" target="_blank" rel="noopener">Buy</a> <button class="btn" id="bds" type="button">Share</button>
+  </div></div>
+</section>
+
+<section class="win" id="beats">
+  <div class="bar"><span>C:\Kyle_Waldrop\Beats</span><b><i>_</i><i>&#9633;</i><i>x</i></b></div>
+  <div class="menu"><span>File</span><span>Edit</span><span>View</span><span>Help</span></div>
+  <div class="tools"><input id="q" type="search" placeholder="Search beats" aria-label="Search beats"><select id="g" aria-label="Genre"><option value="">All genres</option><option>Trap</option><option>Drill</option><option>Boom Bap</option><option>R&amp;B</option><option>Lo-fi</option></select><select id="bp" aria-label="BPM"><option value="">Any BPM</option><option value="a">Under 100</option><option value="b">100 to 140</option><option value="c">Over 140</option></select><select id="md" aria-label="Mood"><option value="">All moods</option><option>Dark</option><option>Aggressive</option><option>Chill</option><option>Smooth</option><option>Bouncy</option><option>Melodic</option></select></div>
+  <div class="body">
+    <div class="inset scroll" style="padding:0">
+      <table>
+        <thead><tr><th>Name</th><th>Genre</th><th>BPM</th><th>Key</th><th>Mood</th><th></th></tr></thead>
+        <tbody id="rows"></tbody>
+      </table>
+    </div>
+  </div>
+  <div class="status" id="status">8 object(s). Select a beat to preview.</div>
+</section>
+
+<section class="win" id="licenses">
+  <div class="bar"><span>Licenses.txt - Notepad</span><b><i>_</i><i>&#9633;</i><i>x</i></b></div>
+  <div class="body">
+    <div class="tiers">
+      <div class="tier"><h2>Basic Lease</h2><div class="price">$10</div><ul><li>MP3 file</li><li>Up to 10,000 streams</li><li>Non-profit use</li></ul></div>
+      <div class="tier"><h2>Premium Lease</h2><div class="price">$25</div><ul><li>WAV + MP3 files</li><li>Up to 100,000 streams</li><li>Music video allowed</li></ul></div>
+      <div class="tier"><h2>Exclusive</h2><div class="price">$100+</div><ul><li>WAV + stems</li><li>Unlimited streams</li><li>Beat removed from the store</li></ul></div>
+    </div>
+    <div class="tier" style="margin-top:10px"><h2>3-Beat Bundle</h2><div class="price">$25</div><ul><li>Pick any 3 beats on a Basic Lease</li><li>Save $5</li></ul></div>
+    <div class="tier" style="margin-top:10px"><h2>Price calculator</h2>
+      <label for="ct">License</label><select id="ct"><option value="10">Basic Lease ($10)</option><option value="25">Premium Lease ($25)</option><option value="100">Exclusive ($100 and up)</option></select>
+      <label for="cn">Number of beats</label><input id="cn" type="number" min="1" max="20" value="1" inputmode="numeric">
+      <div class="big" id="ctot">$10</div><p id="cnote" style="font-size:12px;margin:0"></p></div>
+    <p style="margin:10px 0 0;font-size:12px">Sample prices. Final terms are on each checkout page.</p>
+  </div>
+</section>
+
+<section class="win" id="kits">
+  <div class="bar"><span>Sound_Kits.zip</span><b><i>_</i><i>&#9633;</i><i>x</i></b></div>
+  <div class="body"><div class="inset">
+    <h2>Drum kits and loop packs</h2>
+    <p>Sounds I use to make my own beats. Download them and use them in your music.</p>
+    <div class="kit"><div><b>Dark Trap Drum Kit - $8</b>60 one-shots: kicks, snares, hats and 808s</div><a class="btn buy" href="#" target="_blank" rel="noopener">Buy</a></div>
+    <div class="kit"><div><b>Boom Bap Dust Loops - $10</b>25 dusty drum and sample loops</div><a class="btn buy" href="#" target="_blank" rel="noopener">Buy</a></div>
+    <div class="kit"><div><b>Melody Loop Pack Vol. 1 - $12</b>20 melody loops in different keys</div><a class="btn buy" href="#" target="_blank" rel="noopener">Buy</a></div>
+    <p style="font-size:12px;margin:8px 0 0">Sample items and prices. Replace them with your real kits.</p>
+  </div></div>
+</section>
+
+<section class="win" id="course">
+  <div class="bar"><span>Beat_Basics_Course.exe</span><b><i>_</i><i>&#9633;</i><i>x</i></b></div>
+  <div class="body">
+    <div class="inset">
+      <h2>Music Basics: a free course</h2>
+      <p>I’m making a course on the basics of making music. Pay what you want, from $0 to $15. Free is always fine.</p>
+      <label for="rg">Your price</label>
+      <input id="rg" type="range" min="0" max="15" step="1" value="5">
+      <div class="big" id="rv">$5</div>
+      <a class="btn" id="rb" href="#" target="_blank" rel="noopener">Get the course</a>
+    </div>
+  </div>
+</section>
+
+<section class="win" id="drums">
+  <div class="bar"><span>Drum_Machine.exe</span><b><i>_</i><i>&#9633;</i><i>x</i></b></div>
+  <div class="body"><div class="inset">
+    <p>Tap the squares to build a beat, then press play.</p>
+    <div class="dm" id="dm"></div>
+    <div class="ctl" style="margin-top:10px"><button class="btn" id="dmp" type="button">Play</button><button class="btn" id="dmc" type="button">Clear</button><label for="dmb" style="margin:0;font-size:12px">BPM <b id="dmv">120</b></label><input id="dmb" type="range" min="60" max="160" value="120"></div>
+  </div></div>
+</section>
+
+<section class="win" id="donate">
+  <div class="bar"><span>Donate.exe</span><b><i>_</i><i>&#9633;</i><i>x</i></b></div>
+  <div class="body">
+    <div class="inset">
+      <h2>Support the music</h2>
+      <p>Donations help me keep making beats and free resources. Any amount helps, and you don’t get anything in return except my thanks.</p>
+      <div class="chips"><a class="btn" href="https://donate.stripe.com/test_aFa28q2074TZfLJ5CSes000" target="_blank" rel="noopener">Donate (pick your amount)</a></div>
+      <p style="font-size:12px">You choose the amount on the next page, from $1 to $500. Payment is handled securely by Stripe.</p>
+    </div>
+  </div>
+</section>
+
+<section class="win" id="services">
+  <div class="bar"><span>Services.exe</span><b><i>_</i><i>&#9633;</i><i>x</i></b></div>
+  <div class="body"><div class="inset">
+    <h2>Custom beats, mixing and mastering</h2>
+    <ul style="margin:0 0 8px;padding-left:18px"><li>A custom beat made for your song</li><li>Mixing your vocals with the beat</li><li>Mastering your finished track</li></ul>
+    <p>Prices depend on the project. Fill out the order form and I will email you a quote.</p>
+    <a class="btn" href="https://tally.so/r/PROvXB" target="_blank" rel="noopener">Order a custom beat</a> <a class="btn" href="https://tally.so/r/Yjao65" target="_blank" rel="noopener">Ask a question</a>
+  </div></div>
+</section>
+
+<section class="win" id="remix">
+  <div class="bar"><span>Remix_Challenge.exe</span><b><i>_</i><i>&#9633;</i><i>x</i></b></div>
+  <div class="body"><div class="inset">
+    <h2>Remix challenge</h2>
+    <p>Take one of my free sample beats and flip it into your own version.</p>
+    <ol style="margin:0 0 8px;padding-left:20px"><li>Download the free sample.</li><li>Make your version.</li><li>Send it to me with the contact form. The best ones get featured here.</li></ol>
+    <a class="btn" href="#" target="_blank" rel="noopener">Download sample</a> <a class="btn" href="https://tally.so/r/Yjao65" target="_blank" rel="noopener">Submit your remix</a>
+    <h2 style="margin-top:12px">Featured remixes</h2>
+    <div id="rmx"></div>
+  </div></div>
+</section>
+
+<section class="win" id="spotlight">
+  <div class="bar"><span>Artist_Spotlight.txt</span><b><i>_</i><i>&#9633;</i><i>x</i></b></div>
+  <div class="body"><div class="inset">
+    <h2>Artist spotlight</h2>
+    <p>Nobody is featured yet.</p>
+    <p>Made a song with one of my beats? Send it to me and it could be featured here.</p>
+    <a class="btn" href="https://tally.so/r/Yjao65" target="_blank" rel="noopener">Send me your song</a>
+  </div></div>
+</section>
+
+<section class="win" id="placements">
+  <div class="bar"><span>Placements.txt</span><b><i>_</i><i>&#9633;</i><i>x</i></b></div>
+  <div class="body"><div class="inset">
+    <h2>Songs made with my beats</h2>
+    <ul style="margin:0 0 8px;padding-left:18px"><li><a href="#">Artist Name - Song Title</a></li><li><a href="#">Artist Name - Song Title</a></li><li><a href="#">Artist Name - Song Title</a></li></ul>
+    <p style="font-size:12px">Sample entries. Replace them with real songs and links.</p>
+  </div></div>
+</section>
+
+<section class="win" id="reviews">
+  <div class="bar"><span>Reviews.txt</span><b><i>_</i><i>&#9633;</i><i>x</i></b></div>
+  <div class="body"><div class="inset">
+    <h2>What artists say</h2>
+    <div id="rvl"></div>
+    <a class="btn" href="https://tally.so/r/Yjao65" target="_blank" rel="noopener">Leave a review</a>
+  </div></div>
+</section>
+
+<section class="win" id="gallery">
+  <div class="bar"><span>Studio_Photos</span><b><i>_</i><i>&#9633;</i><i>x</i></b></div>
+  <div class="body"><div class="inset">
+    <h2>The studio</h2>
+    <div class="gal" id="gal"></div>
+  </div></div>
+</section>
+
+<section class="win" id="tag">
+  <div class="bar"><span>Producer_Tag.wav</span><b><i>_</i><i>&#9633;</i><i>x</i></b></div>
+  <div class="body"><div class="inset">
+    <p>Listen for my tag at the start of my beats.</p>
+    <button class="btn" id="tg" type="button">Play tag</button> <span id="tgm" style="font-size:12px"></span>
+  </div></div>
+</section>
+
+<section class="win" id="faq">
+  <div class="bar"><span>Licensing_FAQ.txt</span><b><i>_</i><i>&#9633;</i><i>x</i></b></div>
+  <div class="body">
+    <details><summary>What is a lease?</summary><p>You can use the beat in your own songs under the license terms. I still own the beat.</p></details>
+    <details><summary>Basic or Premium?</summary><p>Premium gives you WAV files, more streams (100,000 instead of 10,000) and music video use.</p></details>
+    <details><summary>What does Exclusive mean?</summary><p>You are the only person who gets the beat. I take it off the store.</p></details>
+    <details><summary>Do I need to credit you?</summary><p>Yes. Put &ldquo;Prod. by Kyle Waldrop&rdquo; in your song title or description.</p></details>
+    <details><summary>Can I resell the beat?</summary><p>No. The beat can only be used inside your own song.</p></details>
+    <p style="font-size:12px;margin:6px 0 0">Sample terms. Edit them to match your real license.</p>
+  </div>
+</section>
+
+<section class="win" id="about">
+  <div class="bar"><span>About_Me</span><b><i>_</i><i>&#9633;</i><i>x</i></b></div>
+  <div class="body">
+    <div class="inset">
+      <p>I’m Kyle Waldrop, a producer making rap beats for artists who want something that sounds finished from the first listen. I make every beat start to finish, so what you hear in the preview is what you get.</p>
+      <p>Find me here: <a href="https://www.instagram.com/prodby_kw" target="_blank" rel="noopener">Instagram</a> | <a href="#">YouTube</a> | <a href="#">SoundCloud</a> | <a href="#">BeatStars</a></p>
+    </div>
+  </div>
+</section>
+
+<section class="win" id="contact">
+  <div class="bar"><span>Contact</span><b><i>_</i><i>&#9633;</i><i>x</i></b></div>
+  <div class="body">
+    <div class="inset">
+      <h2>Send me a message</h2>
+      <p>Fill out the short form and it goes straight to my email. Tell me what you need and I will write back.</p>
+      <a class="btn" href="https://tally.so/r/Yjao65" target="_blank" rel="noopener">Open contact form</a>
+      <p style="margin:10px 0 0;font-size:12px">Or email me directly at <a href="mailto:kwaldrop244@gmail.com">kwaldrop244@gmail.com</a>.</p>
+    </div>
+  </div>
+</section>
+
+<section class="win" id="display">
+  <div class="bar"><span>Display_Properties.exe</span><b><i>_</i><i>&#9633;</i><i>x</i></b></div>
+  <div class="body"><div class="inset">
+    <h2>Wallpaper</h2>
+    <p>Pick a desktop background.</p>
+    <div class="wp" id="wp"></div>
+  </div></div>
+</section>
+
+</main>
+
+<div id="lock" role="dialog" aria-modal="true" aria-labelledby="ltitle">
+  <div class="tape t a" aria-hidden="true">CAUTION&nbsp;&nbsp;&nbsp;CAUTION&nbsp;&nbsp;&nbsp;CAUTION&nbsp;&nbsp;&nbsp;CAUTION&nbsp;&nbsp;&nbsp;CAUTION&nbsp;&nbsp;&nbsp;CAUTION&nbsp;&nbsp;&nbsp;CAUTION&nbsp;&nbsp;&nbsp;CAUTION&nbsp;&nbsp;&nbsp;CAUTION&nbsp;&nbsp;&nbsp;CAUTION&nbsp;&nbsp;&nbsp;CAUTION&nbsp;&nbsp;&nbsp;CAUTION</div>
+  <div class="tape s" aria-hidden="true"></div>
+  <div class="tape t" aria-hidden="true">CAUTION&nbsp;&nbsp;&nbsp;CAUTION&nbsp;&nbsp;&nbsp;CAUTION&nbsp;&nbsp;&nbsp;CAUTION&nbsp;&nbsp;&nbsp;CAUTION&nbsp;&nbsp;&nbsp;CAUTION&nbsp;&nbsp;&nbsp;CAUTION&nbsp;&nbsp;&nbsp;CAUTION&nbsp;&nbsp;&nbsp;CAUTION&nbsp;&nbsp;&nbsp;CAUTION&nbsp;&nbsp;&nbsp;CAUTION&nbsp;&nbsp;&nbsp;CAUTION</div>
+  <div class="tape s b" aria-hidden="true"></div>
+  <div class="win lockwin">
+    <div class="bar"><span id="ltitle">Locked.exe</span><b><i>x</i></b></div>
+    <div class="body">
+      <svg width="48" height="56" viewBox="0 0 48 56" aria-hidden="true"><path d="M12 24V16a12 12 0 0 1 24 0v8" fill="none" stroke="#000" stroke-width="5"/><rect x="4" y="24" width="40" height="28" fill="#f5c400" stroke="#000" stroke-width="3"/><circle cx="24" cy="36" r="4" fill="#000"/><rect x="22" y="38" width="4" height="9" fill="#000"/></svg>
+      <h2>This site is locked</h2>
+      <p>Enter the passcode to open it.</p>
+      <label for="pc" style="position:absolute;left:-9999px">Passcode</label>
+      <input id="pc" type="password" inputmode="numeric" pattern="[0-9]*" autocomplete="off" autocapitalize="off" maxlength="12">
+      <p id="lerr" role="alert"></p>
+      <button class="btn" id="lbtn" type="button">Unlock</button>
+    </div>
+  </div>
+</div>
+<div class="win pop" id="cp" role="dialog" aria-label="Coupon">
+  <div class="bar"><span>Coupon.exe</span><b><button class="btn" id="cx" type="button" aria-label="Close" style="padding:0 8px;font-size:12px">x</button></b></div>
+  <div class="body"><div class="inset" style="text-align:center">
+    <h2>15% off your first beat</h2>
+    <p>Thanks for stopping by. Use this code at checkout.</p>
+    <div class="code">KYLE15</div>
+    <button class="btn" id="ccopy" type="button" style="width:auto;padding:6px 14px">Copy code</button> <button class="btn" id="cno" type="button" style="width:auto;padding:6px 14px">No thanks</button>
+  </div></div>
+</div>
+<div class="win pop" id="ld" role="dialog" aria-label="Connecting to checkout">
+  <div class="bar"><span>Connecting...</span></div>
+  <div class="body"><div class="inset" style="text-align:center">
+    <p id="ldm">Connecting to checkout...</p>
+    <div class="prog"><i id="ldb"></i></div>
+    <p style="margin:10px 0 0"><a class="btn" id="ldgo" href="#" target="_blank" rel="noopener" hidden style="width:auto;padding:6px 14px">Continue to checkout</a> <button class="btn" id="ldx" type="button" hidden style="width:auto;padding:6px 14px">Close</button></p>
+  </div></div>
+</div>
+<div class="ctxm" id="ctx" role="menu"></div>
+<div class="toast" id="toast" role="status"></div>
+<div class="task" id="taskc" inert>
+  <div class="pl"><button class="btn" id="sb" type="button" aria-label="Play"><svg width="12" height="14" viewBox="0 0 12 14" aria-hidden="true"><path d="M1 0l10 7-10 7z" fill="#000"/></svg></button>
+  <button class="btn" id="ar" type="button" aria-label="Open player" aria-expanded="false"><svg width="12" height="12" viewBox="0 0 12 12" aria-hidden="true"><path d="M1 9l5-6 5 6z" fill="#000"/></svg></button>
+  <span class="np" id="np">Nothing playing</span></div>
+  <div class="tabs" id="tabs"></div>
+  <div class="ampp" id="ampp" role="region" aria-label="Music player">
+    <div class="lcd" id="lcd">Press play to start</div>
+    <div class="viz" id="viz"></div>
+    <div class="ctl"><button class="btn" id="apv" type="button" aria-label="Previous">&lt;&lt;</button><button class="btn" id="app" type="button" aria-label="Play"></button><button class="btn" id="anx" type="button" aria-label="Next">&gt;&gt;</button><button class="btn" id="ash" type="button" aria-label="Share this beat">Share</button><input id="vol" type="range" min="0" max="1" step="0.05" value="0.8" aria-label="Volume"></div>
+    <div class="pls" id="pls"></div>
+  </div>
+  <button class="btn mu" id="mu" type="button" aria-label="Mute"><svg width="14" height="14" viewBox="0 0 14 14" aria-hidden="true"><path d="M1 5h3l4-3v10l-4-3H1z" fill="#000"/><path d="M10 4q2.5 3 0 6" fill="none" stroke="#000" stroke-width="1.5"/></svg></button>
+  <span class="clock" id="clock"></span>
+</div>
+
+<script>
+// Edit this list: name, genre, bpm, key, (price is not shown; the license tiers set prices), preview link, buy link, mood
+var beats=[
+ ["Night Shift","Trap",140,"F# min",10,"#","#","Dark"],
+ ["Concrete Halo","Drill",144,"C min",10,"#","#","Aggressive"],
+ ["Dusty Vinyl","Boom Bap",90,"A min",10,"#","#","Chill"],
+ ["Slow Burn","R&B",72,"D min",12,"#","#","Smooth"],
+ ["Gold Chain","Trap",150,"G min",10,"#","#","Bouncy"],
+ ["Rainy Windows","Lo-fi",78,"E min",8,"#","#","Chill"],
+ ["Block Party","Drill",142,"B min",10,"#","#","Aggressive"],
+ ["Late Bus","Trap",136,"C# min",10,"#","#","Melodic"]
+];
+var rows=document.getElementById("rows"),np=document.getElementById("np"),cur=-1;
+function match(b){var q=document.getElementById("q").value.toLowerCase(),g=document.getElementById("g").value,m=document.getElementById("md").value,r=document.getElementById("bp").value;return(!q||(b[0]+" "+b[1]+" "+b[3]+" "+b[7]).toLowerCase().indexOf(q)>-1)&&(!g||b[1]===g)&&(!m||b[7]===m)&&(!r||(r==="a"?b[2]<100:r==="b"?b[2]>=100&&b[2]<=140:b[2]>140))}
+function draw(){rows.innerHTML="";beats.forEach(function(b,i){if(!match(b))return;
+  var tr=document.createElement("tr");tr.id="beat-"+i;tr.setAttribute("data-i",i);
+  tr.innerHTML="<td>&#9835; "+b[0]+".wav<small class=\"sub\">"+b[1]+", "+b[3]+", "+b[7]+"</small></td><td>"+b[1]+"</td><td>"+b[2]+"</td><td>"+b[3]+"</td><td>"+b[7]+"</td><td></td>";
+  var td=tr.lastChild;
+  var p=document.createElement("a");p.className="btn";p.href=b[5];p.textContent="Play";p.target="_blank";p.rel="noopener";
+  p.onclick=function(ev){cur=i;[].forEach.call(rows.children,function(r){r.className=r===tr?"on":""});np.textContent="Now playing: "+b[0]+".wav";if(/\.(mp3|wav|m4a|ogg)(\?.*)?$/i.test(b[5])){ev.preventDefault();au.src=b[5];au.play().catch(function(){})}document.getElementById("status").textContent=b[0]+".wav - "+b[1]+", "+b[2]+" BPM, "+b[3]};
+  var y=document.createElement("a");y.className="btn buy";y.href=b[6];y.textContent="Buy";y.target="_blank";y.rel="noopener";y.style.marginLeft="4px";
+  td.appendChild(p);td.appendChild(y);rows.appendChild(tr);
+});var n=rows.children.length;document.getElementById("status").textContent=n?n+" object(s). Select a beat to preview.":"No beats match."}
+draw();["q","g","bp","md"].forEach(function(id){var el=document.getElementById(id);el.oninput=el.onchange=draw});
+var tg=new Audio("tag.mp3");document.getElementById("tg").onclick=function(){tg.currentTime=0;tg.play().catch(function(){document.getElementById("tgm").textContent="Tag file not added yet."})};
+var sb=document.getElementById("sb"),au=new Audio();
+var PLAY='<svg width="12" height="14" viewBox="0 0 12 14" aria-hidden="true"><path d="M1 0l10 7-10 7z" fill="#000"/></svg>',PAUSE='<svg width="12" height="14" viewBox="0 0 12 14" aria-hidden="true"><rect x="1" y="0" width="4" height="14" fill="#000"/><rect x="7" y="0" width="4" height="14" fill="#000"/></svg>';
+function setP(p){sb.innerHTML=p?PAUSE:PLAY;sb.setAttribute("aria-label",p?"Pause":"Play");var a=document.getElementById("app");if(a)a.innerHTML=p?PAUSE:PLAY;vizOn=p}
+sb.onclick=function(){if(!au.src){np.textContent="Pick a beat first";return}if(au.paused){au.play().catch(function(){})}else{au.pause()}};
+au.onplay=function(){setP(true)};au.onpause=function(){setP(false)};au.onended=function(){setP(false)};
+
+function tick(){var d=new Date(),h=d.getHours(),m=d.getMinutes();document.getElementById("clock").textContent=(h%12||12)+":"+(m<10?"0":"")+m+" "+(h<12?"AM":"PM")}
+tick();setInterval(tick,20000);
+var rg=document.getElementById("rg"),rv=document.getElementById("rv"),rb=document.getElementById("rb");
+function upd(){var v=+rg.value;rv.textContent=v===0?"Free":"$"+v;rb.textContent=v===0?"Get the course free":"Pay $"+v+" and get the course"}
+rg.oninput=upd;upd();
+// Sounds
+var AC=window.AudioContext||window.webkitAudioContext,ac,muted=false,vizOn=false;
+function tone(f,t,d,v){if(muted||!AC)return;try{ac=ac||new AC();if(ac.resume)ac.resume();var o=ac.createOscillator(),g=ac.createGain(),n=ac.currentTime+t;o.type="square";o.frequency.value=f;g.gain.setValueAtTime(v,n);g.gain.exponentialRampToValueAtTime(.0001,n+d);o.connect(g);g.connect(ac.destination);o.start(n);o.stop(n+d)}catch(e){}}
+function chime(){[523,659,784,1047].forEach(function(f,i){tone(f,i*.14,.45,.05)})}
+document.addEventListener("click",function(e){if(e.target.closest&&e.target.closest(".btn,.ico,.bar i,summary"))tone(880,0,.05,.03)});
+var mu=document.getElementById("mu"),SON=mu.innerHTML,SOFF='<svg width="14" height="14" viewBox="0 0 14 14" aria-hidden="true"><path d="M1 5h3l4-3v10l-4-3H1z" fill="#000"/><path d="M10 5l4 4M14 5l-4 4" stroke="#000" stroke-width="1.5"/></svg>';
+mu.onclick=function(){muted=!muted;mu.innerHTML=muted?SOFF:SON;mu.setAttribute("aria-label",muted?"Unmute":"Mute");au.muted=muted;tg.muted=muted};
+// Kyle_Amp player
+var lcd=document.getElementById("lcd"),app=document.getElementById("app"),viz=document.getElementById("viz"),ai=-1,bars=[];
+for(var k=0;k<16;k++){var bi=document.createElement("i");viz.appendChild(bi);bars.push(bi)}
+setInterval(function(){bars.forEach(function(e){e.style.height=(vizOn?10+Math.random()*90:6)+"%"})},130);
+function isA(u){return /\.(mp3|wav|m4a|ogg)(\?.*)?$/i.test(u)}
+function load(i){ai=(i+beats.length)%beats.length;var b=beats[ai];np.textContent=b[0]+".wav";[].forEach.call(pls.children,function(x,j){x.className=j===ai?"on":""});lcd.textContent=(ai+1)+". "+b[0]+" - "+b[1]+", "+b[2]+" BPM";if(isA(b[5])){au.src=b[5];au.play().catch(function(){})}else{au.pause();au.removeAttribute("src");lcd.textContent+=" (no preview file yet)"}}
+function toggle(){if(!au.src){if(ai<0)load(0);else np.textContent="No preview file for this beat yet";return}if(au.paused){au.play().catch(function(){})}else{au.pause()}}
+sb.onclick=app.onclick=toggle;app.innerHTML=PLAY;
+document.getElementById("apv").onclick=function(){load(ai-1)};document.getElementById("anx").onclick=function(){load(ai+1)};
+document.getElementById("vol").oninput=function(){au.volume=+this.value};
+au.addEventListener("ended",function(){if(ai>=0)load(ai+1)});
+// Player drawer
+var ar=document.getElementById("ar"),ampp=document.getElementById("ampp"),pls=document.getElementById("pls");
+beats.forEach(function(b,i){var x=document.createElement("button");x.type="button";x.textContent=(i+1)+". "+b[0]+" - "+b[1]+" "+b[2];x.onclick=function(){load(i)};pls.appendChild(x)});
+function openAmp(o){ampp.classList.toggle("open",o);ar.classList.toggle("open",o);ar.setAttribute("aria-expanded",o);ar.setAttribute("aria-label",o?"Close player":"Open player")}
+ar.onclick=function(){openAmp(!ampp.classList.contains("open"))};
+document.getElementById("icoamp").onclick=function(){openAmp(true)};
+// Coupon pop-up
+var cp=document.getElementById("cp");function hideC(){cp.classList.remove("show")}
+document.getElementById("cx").onclick=hideC;document.getElementById("cno").onclick=hideC;
+document.getElementById("ccopy").onclick=function(){var b=this;try{navigator.clipboard.writeText("KYLE15").then(function(){b.textContent="Copied!"},function(){})}catch(e){}};
+// ===== Extras =====
+var toastT;function say(m){var t=document.getElementById("toast");t.textContent=m;t.classList.add("show");clearTimeout(toastT);toastT=setTimeout(function(){t.classList.remove("show")},2200)}
+function copyText(t,cb){function fb(){try{var x=document.createElement("textarea");x.value=t;x.setAttribute("readonly","");x.style.position="fixed";x.style.opacity="0";document.body.appendChild(x);x.select();x.setSelectionRange(0,t.length);var ok=document.execCommand("copy");document.body.removeChild(x);cb(ok)}catch(e){cb(false)}}
+ try{if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(t).then(function(){cb(true)},fb);return}}catch(e){}fb()}
+function beatLink(i){return location.href.split("#")[0]+"#beat-"+i}
+function shareBeat(i){var b=beats[i],url=beatLink(i);
+ function cp(){copyText(url,function(ok){say(ok?"Link copied":"Could not copy the link")})}
+ try{if(navigator.share){navigator.share({title:b[0]+" - Kyle Waldrop",text:"Listen to "+b[0]+" by Kyle Waldrop",url:url}).catch(function(e){if(!e||e.name!=="AbortError")cp()});return}}catch(e){}
+ cp()}
+function goWin(id){var a=document.createElement("a");a.href="#"+id;document.body.appendChild(a);a.click();document.body.removeChild(a)}
+function openHash(){var m=/^#beat-(\d+)$/.exec(location.hash);if(!m)return;var r=document.getElementById("beat-"+m[1]);if(r){r.scrollIntoView();[].forEach.call(rows.children,function(x){x.className=x===r?"on":""})}}
+
+// Fake checkout loading bar
+var ld=document.getElementById("ld"),ldb=document.getElementById("ldb"),ldm=document.getElementById("ldm"),ldgo=document.getElementById("ldgo"),ldx=document.getElementById("ldx"),ldT;
+function buyGo(url){clearTimeout(ldT);ldm.textContent="Connecting to checkout...";ldgo.hidden=true;ldx.hidden=true;ldb.style.transition="none";ldb.style.width="0";ld.classList.add("show");void ldb.offsetWidth;ldb.style.transition="width .9s steps(12,end)";ldb.style.width="100%";
+ ldT=setTimeout(function(){
+  if(!url||url==="#"){ldm.textContent="Checkout is not connected yet.";ldx.hidden=false;return}
+  var w=null;try{w=window.open(url,"_blank")}catch(e){}
+  if(w){try{w.opener=null}catch(e){}ld.classList.remove("show")}
+  else{ldm.textContent="Ready.";ldgo.href=url;ldgo.hidden=false;ldx.hidden=false}
+ },950)}
+ldx.onclick=function(){ld.classList.remove("show")};ldgo.onclick=function(){setTimeout(function(){ld.classList.remove("show")},300)};
+document.addEventListener("click",function(e){var by=e.target.closest&&e.target.closest("a.buy");if(by){e.preventDefault();buyGo(by.getAttribute("href"))}});
+
+// Right-click / long-press menu
+var ctx=document.getElementById("ctx");
+function hideCtx(){ctx.classList.remove("show")}
+function showCtx(x,y,items){ctx.innerHTML="";items.forEach(function(it){var b=document.createElement("button");b.type="button";b.setAttribute("role","menuitem");b.textContent=it[0];b.onclick=function(){hideCtx();it[1]()};ctx.appendChild(b)});ctx.classList.add("show");var w=ctx.offsetWidth,h=ctx.offsetHeight;ctx.style.left=Math.max(4,Math.min(x,window.innerWidth-w-4))+"px";ctx.style.top=Math.max(4,Math.min(y,window.innerHeight-h-4))+"px"}
+function beatMenu(i,x,y){var b=beats[i];showCtx(x,y,[["Play",function(){load(i)}],["Buy",function(){buyGo(b[6])}],["Share",function(){shareBeat(i)}],["Copy link",function(){copyText(beatLink(i),function(ok){say(ok?"Link copied":"Could not copy the link")})}]])}
+document.addEventListener("contextmenu",function(e){if(document.body.classList.contains("locked")||!e.target.closest)return;
+ var tr=e.target.closest("#rows tr");if(tr){e.preventDefault();beatMenu(+tr.getAttribute("data-i"),e.clientX,e.clientY);return}
+ if(!e.target.closest(".win,.ico,.task,.ampp,.pop,.ctxm,#lock,input,textarea,select,a,button")){e.preventDefault();showCtx(e.clientX,e.clientY,[["Display properties...",function(){goWin("display")}],["Open My Beats",function(){goWin("beats")}],["Open Amp",function(){openAmp(true)}]])}});
+var lpT,lpF=false;
+document.addEventListener("touchstart",function(e){var tr=e.target.closest&&e.target.closest("#rows tr");if(!tr||e.target.closest("a"))return;var t=e.touches[0],x=t.clientX,y=t.clientY;lpF=false;clearTimeout(lpT);lpT=setTimeout(function(){lpF=true;beatMenu(+tr.getAttribute("data-i"),x,y)},550)},{passive:true});
+["touchmove","touchcancel"].forEach(function(n){document.addEventListener(n,function(){clearTimeout(lpT)},{passive:true})});
+document.addEventListener("touchend",function(e){clearTimeout(lpT);if(lpF){lpF=false;e.preventDefault()}},{passive:false});
+document.addEventListener("click",function(e){if(!(e.target.closest&&e.target.closest(".ctxm")))hideCtx()});
+document.addEventListener("keydown",function(e){if(e.key==="Escape")hideCtx()});
+window.addEventListener("scroll",hideCtx,true);
+
+// Amp share
+document.getElementById("ash").onclick=function(){if(ai<0){say("Pick a beat first");return}shareBeat(ai)};
+
+// Beat of the Day
+function dayNum(){var d=new Date();return Math.floor(Date.UTC(d.getFullYear(),d.getMonth(),d.getDate())/86400000)}
+var bdi=0,bdDay=-1;
+function bod(){bdDay=dayNum();bdi=bdDay%beats.length;var b=beats[bdi];document.getElementById("bdt").textContent="Beat of the Day: "+b[0];document.getElementById("bdd").textContent=b[1]+", "+b[2]+" BPM, "+b[3]+", "+b[7];document.getElementById("bdp").href=b[5];document.getElementById("bdb").href=b[6]}
+function p2(n){return(n<10?"0":"")+n}
+function cd(){if(dayNum()!==bdDay)bod();var n=new Date(),e=new Date(n.getFullYear(),n.getMonth(),n.getDate()+1),sec=Math.max(0,Math.floor((e-n)/1000));document.getElementById("bdc").textContent=p2(Math.floor(sec/3600))+":"+p2(Math.floor(sec%3600/60))+":"+p2(sec%60)}
+bod();cd();setInterval(cd,1000);
+document.getElementById("bdp").onclick=function(e){var b=beats[bdi];if(isA(b[5])){e.preventDefault();load(bdi)}else if(b[5]==="#"){e.preventDefault();np.textContent="No preview file yet"}};
+document.getElementById("bds").onclick=function(){shareBeat(bdi)};
+
+// Price calculator
+var ct=document.getElementById("ct"),cn=document.getElementById("cn");
+function calc(){var n=Math.max(1,Math.min(20,Math.floor(+cn.value)||1)),p=+ct.value;document.getElementById("ctot").textContent="$"+(p*n)+(p===100?"+":"");document.getElementById("cnote").textContent=p===100?"Exclusive prices start at $100 per beat. The final price depends on the beat.":(p===10&&n>=3?"Tip: the 3-Beat Bundle gets you 3 Basic Leases for $25.":"")}
+ct.onchange=cn.oninput=calc;calc();
+
+// Lists you fill in yourself
+var reviews=[];   // each: ["Quote from the artist","Artist name"]
+var remixes=[];   // each: ["Artist name","https://link-to-remix"]
+var photos=[];    // each: ["studio1.jpg","Short description"]  (upload the files next to index.html)
+var rvl=document.getElementById("rvl");
+if(reviews.length){reviews.forEach(function(r){var q=document.createElement("blockquote");q.className="rv";q.textContent="“"+r[0]+"” - "+r[1];rvl.appendChild(q)})}else{var rp=document.createElement("p");rp.textContent="No reviews yet. Bought a beat or used my services? Tell me how it went.";rvl.appendChild(rp)}
+var rmx=document.getElementById("rmx");
+if(remixes.length){remixes.forEach(function(r){var a=document.createElement("a");a.textContent=r[0];a.setAttribute("href",r[1]);a.target="_blank";a.rel="noopener";var d=document.createElement("div");d.appendChild(a);rmx.appendChild(d)})}else{rmx.textContent="No remixes yet. Be the first."}
+var gal=document.getElementById("gal");
+if(photos.length){photos.forEach(function(p){var im=document.createElement("img");im.src=p[0];im.alt=p[1];im.loading="lazy";gal.appendChild(im)})}else{gal.style.display="block";gal.textContent="Studio photos coming soon."}
+
+// Wallpaper
+var WP=[["Teal",""],["Blue","#3a6ea5"],["Sky","linear-gradient(#2f6fc9,#9ec7f5)"],["Sunset","linear-gradient(#2b1055,#d4506b 60%,#f7b267)"],["Midnight","#14181c"],["Tiles","repeating-conic-gradient(#0a6a6a 0 25%,#0c7c7c 0 50%) 0 0/28px 28px"]];
+var wpb=document.getElementById("wp");
+function setWP(i,save){document.body.style.background=WP[i][1];[].forEach.call(wpb.children,function(b,j){b.setAttribute("aria-pressed",j===i?"true":"false")});if(save){try{localStorage.setItem("kw-wp",String(i))}catch(e){}}}
+WP.forEach(function(w,i){var b=document.createElement("button");b.type="button";b.textContent=w[0];b.style.background=w[1]||"var(--desk)";b.onclick=function(){setWP(i,true)};wpb.appendChild(b)});
+var wi=0;try{var sv=localStorage.getItem("kw-wp");if(sv!==null&&WP[+sv])wi=+sv}catch(e){}
+setWP(wi,false);
+
+// Drum machine
+var DN=["Kick","Snare","Hat","Clap"],DS=8,pat=[[1,0,0,1,0,0,1,0],[0,0,1,0,0,0,1,0],[1,1,1,1,1,1,1,1],[0,0,0,0,0,0,0,0]];
+var dm=document.getElementById("dm"),dpads=[],dOn=false,dStep=0,dNext=0,dT,nb=null;
+function noiseBuf(){if(nb)return nb;var len=Math.floor(ac.sampleRate*0.5),b=ac.createBuffer(1,len,ac.sampleRate),d=b.getChannelData(0);for(var i=0;i<len;i++)d[i]=Math.random()*2-1;nb=b;return b}
+function hit(r,t){if(muted||!AC)return;try{ac=ac||new AC();var g=ac.createGain();g.connect(ac.destination);
+ if(r===0){var o=ac.createOscillator();o.type="sine";o.frequency.setValueAtTime(150,t);o.frequency.exponentialRampToValueAtTime(40,t+.15);g.gain.setValueAtTime(.9,t);g.gain.exponentialRampToValueAtTime(.001,t+.3);o.connect(g);o.start(t);o.stop(t+.32)}
+ else{var s=ac.createBufferSource();s.buffer=noiseBuf();var f=ac.createBiquadFilter();f.type=r===2?"highpass":"bandpass";f.frequency.value=r===2?7000:(r===1?1800:1200);var dur=r===2?.05:(r===1?.18:.14);g.gain.setValueAtTime(r===2?.35:.6,t);g.gain.exponentialRampToValueAtTime(.001,t+dur);s.connect(f);f.connect(g);s.start(t);s.stop(t+dur+.02);
+  if(r===1){var o2=ac.createOscillator(),g2=ac.createGain();o2.type="triangle";o2.frequency.value=190;g2.gain.setValueAtTime(.4,t);g2.gain.exponentialRampToValueAtTime(.001,t+.1);o2.connect(g2);g2.connect(ac.destination);o2.start(t);o2.stop(t+.12)}}}catch(e){}}
+function mark(c){dpads.forEach(function(row){row.forEach(function(b,j){b.classList.toggle("now",dOn&&j===c)})})}
+function later(c,ms){setTimeout(function(){if(dOn)mark(c)},ms)}
+function sched(){if(!dOn)return;var spb=60/(+document.getElementById("dmb").value)/2;
+ while(dNext<ac.currentTime+.12){for(var r=0;r<4;r++){if(pat[r][dStep])hit(r,dNext)}later(dStep,Math.max(0,(dNext-ac.currentTime)*1000));dStep=(dStep+1)%DS;dNext+=spb}
+ dT=setTimeout(sched,25)}
+function dmStop(){dOn=false;clearTimeout(dT);mark(-1);document.getElementById("dmp").textContent="Play"}
+document.getElementById("dmp").onclick=function(){if(dOn){dmStop();return}if(!AC){say("Sound is not supported on this device");return}ac=ac||new AC();if(ac.resume)ac.resume();dStep=0;dNext=ac.currentTime+.05;dOn=true;this.textContent="Stop";sched()};
+document.getElementById("dmc").onclick=function(){pat=[[0,0,0,0,0,0,0,0],[0,0,0,0,0,0,0,0],[0,0,0,0,0,0,0,0],[0,0,0,0,0,0,0,0]];dpads.forEach(function(row){row.forEach(function(b){b.classList.remove("on");b.setAttribute("aria-pressed","false")})})};
+document.getElementById("dmb").oninput=function(){document.getElementById("dmv").textContent=this.value};
+DN.forEach(function(n,r){var l=document.createElement("span");l.className="l";l.textContent=n;dm.appendChild(l);var row=[];for(var c=0;c<DS;c++){(function(r,c){var b=document.createElement("button");b.type="button";b.className="p"+(pat[r][c]?" on":"");b.setAttribute("aria-label",DN[r]+" step "+(c+1));b.setAttribute("aria-pressed",pat[r][c]?"true":"false");b.onclick=function(){pat[r][c]=pat[r][c]?0:1;b.classList.toggle("on",!!pat[r][c]);b.setAttribute("aria-pressed",pat[r][c]?"true":"false");if(pat[r][c]&&!dOn&&AC){ac=ac||new AC();if(ac.resume)ac.resume();hit(r,ac.currentTime+.01)}};dm.appendChild(b);row.push(b)})(r,c)}dpads.push(row)});
+// ===== end Extras =====
+// Passcode lock
+(function(){
+ var lock=document.getElementById("lock"),pc=document.getElementById("pc"),err=document.getElementById("lerr");
+ function go(){
+  if(pc.value==="2440"){lock.className="off";document.body.classList.remove("locked");document.getElementById("mainc").removeAttribute("inert");document.getElementById("taskc").removeAttribute("inert");lock.setAttribute("aria-hidden","true");chime();openHash();setTimeout(function(){document.getElementById("cp").classList.add("show")},4000)}
+  else{err.textContent="Incorrect passcode. Try again.";pc.value="";pc.focus()}
+ }
+ document.getElementById("lbtn").onclick=go;
+ pc.onkeydown=function(e){if(e.key==="Enter"){e.preventDefault();go()}};
+ pc.focus();
+})();
+// Window buttons: minimize (to taskbar), maximize, close (collapse to title bar, x becomes o)
+var tabs=document.getElementById("tabs");
+function restore(w){w.classList.remove("min");var t=document.getElementById("tb-"+w.id);if(t)t.remove()}
+[].forEach.call(document.querySelectorAll(".win:not(.lockwin):not(.pop)"),function(w){
+ var title=w.querySelector(".bar span").textContent,bs=w.querySelectorAll(".bar i");
+ var acts=[
+  ["Minimize",function(){w.classList.remove("max");w.classList.add("min");var t=document.createElement("button");t.className="btn tb";t.id="tb-"+w.id;t.type="button";t.textContent=title;t.onclick=function(){restore(w)};tabs.appendChild(t)}],
+  ["Maximize",function(){var m=w.classList.toggle("max");bs[1].setAttribute("aria-pressed",m)}],
+  ["Close",function(){var c=w.classList.toggle("closed");bs[2].textContent=c?"o":"x";bs[2].setAttribute("aria-label",c?"Reopen":"Close")}]
+ ];
+ [].forEach.call(bs,function(el,k){el.setAttribute("role","button");el.tabIndex=0;el.setAttribute("aria-label",acts[k][0]);el.onclick=acts[k][1];el.onkeydown=function(e){if(e.key==="Enter"||e.key===" "){e.preventDefault();acts[k][1]()}}});
+});
+document.addEventListener("click",function(e){var a=e.target.closest&&e.target.closest('a[href^="#"]');if(a&&a.getAttribute("href")==="#"){e.preventDefault();return}if(!a||a.getAttribute("href").length<2)return;var w=document.querySelector(a.getAttribute("href"));if(w&&w.classList.contains("win")){[].forEach.call(document.querySelectorAll(".win.max"),function(x){x.classList.remove("max")});restore(w);w.classList.remove("closed");var xb=w.querySelector(".bar i:last-child");if(xb&&xb.textContent==="o"){xb.textContent="x";xb.setAttribute("aria-label","Close")}w.classList.add("flash");setTimeout(function(){w.classList.remove("flash")},900)}});
+// Replace with your real email
+var EMAIL="kwaldrop244@gmail.com";
+var cf=document.getElementById("f");if(cf)cf.onsubmit=function(e){e.preventDefault();
+  var sub=encodeURIComponent(document.getElementById("t").value+" - "+document.getElementById("n").value);
+  var body=encodeURIComponent(document.getElementById("m").value);
+  document.getElementById("gm").href="https://mail.google.com/mail/?view=cm&to="+EMAIL+"&su="+sub+"&body="+body;
+  document.getElementById("sent").style.display="block";
+  location.href="mailto:"+EMAIL+"?subject="+sub+"&body="+body;
+};
+</script>
+</body>
+</html>
