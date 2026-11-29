@@ -454,13 +454,11 @@ h1{font-size:26px}
 </div>
 <div id="lock" role="dialog" aria-modal="true" aria-labelledby="ltitle">
   <div class="bsod">
-    <p class="bt"><span id="ltitle">&nbsp;Kyle Waldrop&nbsp;</span></p>
-    <p>A fatal exception 0E has occurred at 0028:C0034B23. The site has been locked.</p>
-    <p>*&nbsp; Enter the passcode to continue.<br>*&nbsp; You will lose nothing. It is only a lock.</p>
+    <p class="bt"><span id="ltitle">&nbsp;This site is locked&nbsp;</span></p>
     <label for="pc" style="position:absolute;left:-9999px">Passcode</label>
     <div class="prow"><span aria-hidden="true">&gt;</span><input id="pc" type="password" inputmode="numeric" pattern="[0-9]*" autocomplete="off" autocapitalize="off" maxlength="12"></div>
     <p id="lerr" role="alert"></p>
-    <p class="bc"><button id="lbtn" type="button">Press here to continue</button><span class="cur" aria-hidden="true">_</span></p>
+    <p class="bc"><button id="lbtn" type="button">OK</button><span class="cur" aria-hidden="true">_</span></p>
   </div>
 </div>
 <div class="win pop" id="cp" role="dialog" aria-label="Coupon">
@@ -684,7 +682,7 @@ document.getElementById("setr").onclick=function(){["kw-wp","kw-theme","kw-24","
  var lock=document.getElementById("lock"),pc=document.getElementById("pc"),err=document.getElementById("lerr");
  function go(){
   if(pc.value==="2440"){lock.className="off";document.body.classList.remove("locked");document.getElementById("mainc").removeAttribute("inert");document.getElementById("taskc").removeAttribute("inert");lock.setAttribute("aria-hidden","true");chime();openHash();setTimeout(function(){if(!noCp)document.getElementById("cp").classList.add("show")},4000)}
-  else{err.textContent="Incorrect passcode. Try again.";pc.value="";pc.focus()}
+  else{err.textContent="Incorrect passcode";pc.value="";pc.focus()}
  }
  document.getElementById("lbtn").onclick=go;
  pc.onkeydown=function(e){if(e.key==="Enter"){e.preventDefault();go()}};
