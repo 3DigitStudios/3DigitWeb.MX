@@ -187,6 +187,20 @@ input[type=range]:focus-visible{outline:1px dotted #000;outline-offset:2px}
 .bar>span::before{content:"";flex:none;width:14px;height:14px;margin-right:6px;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='14'%3E%3Crect x='1' y='1' width='12' height='12' fill='%23fff' stroke='%23000'/%3E%3Crect x='2' y='2' width='10' height='3' fill='%23000080'/%3E%3Crect x='3' y='7' width='8' height='1' fill='%23808080'/%3E%3Crect x='3' y='9' width='6' height='1' fill='%23808080'/%3E%3C/svg%3E") no-repeat}
 .dm .p:nth-child(9n+6){margin-left:6px}
 .dm .p.on{background:#39d353;box-shadow:inset 0 0 0 2px #1f8f35}
+
+/* ---- compact + side-by-side ---- */
+.body{padding:8px}
+.inset{padding:9px 10px}
+main{gap:12px;padding:10px 10px}
+h1{font-size:26px}
+.kit{padding:6px 0}
+.dm .p{height:34px}
+.tier{padding:8px 10px}
+@media (pointer:coarse){.dm .p{height:40px}}
+@media (min-width:820px){
+ main{max-width:1060px;grid-template-columns:repeat(2,minmax(0,1fr));align-items:start}
+ main>.desk,#beats,#licenses{grid-column:1/-1}
+}
 </style>
 </head>
 <body class="locked">
