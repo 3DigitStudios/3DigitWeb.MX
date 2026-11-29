@@ -201,6 +201,24 @@ h1{font-size:26px}
  main{max-width:1060px;grid-template-columns:repeat(2,minmax(0,1fr));align-items:start}
  main>.desk,#beats,#licenses{grid-column:1/-1}
 }
+
+/* ---- blue screen lock ---- */
+#lock{background:#0000aa;color:#fff;align-items:center;justify-content:center;font:16px/1.5 "Courier New",Courier,monospace}
+.bsod{width:100%;max-width:640px}
+.bsod p{margin:0 0 16px}
+.bsod .bt{text-align:center}
+.bsod .bt span{background:#aaaaaa;color:#0000aa;font-weight:bold}
+#lock .prow{display:flex;align-items:center;gap:8px;margin:0 0 12px}
+#lock input{flex:1;min-width:0;width:auto;margin:0;padding:2px 4px;background:transparent;color:#fff;border:0;border-bottom:2px solid #fff;box-shadow:none;font:bold 22px "Courier New",monospace;letter-spacing:8px;text-align:left}
+#lock input:focus-visible{outline:none;border-bottom-style:dashed}
+#lock #lerr{color:#0000aa;background:#fff;display:inline-block;min-height:0;padding:0 6px;font-size:16px;margin:0 0 16px}
+#lock #lerr:empty{display:none}
+#lock .bc{margin:0}
+#lock button{background:transparent;color:#fff;font:inherit;border:2px solid #fff;padding:6px 12px;cursor:pointer;box-shadow:none}
+#lock button:hover,#lock button:focus-visible{background:#fff;color:#0000aa;outline:none}
+#lock .cur{margin-left:6px;animation:cur 1s steps(1) infinite}
+@keyframes cur{50%{opacity:0}}
+@media (prefers-reduced-motion:reduce){#lock .cur{animation:none}}
 </style>
 </head>
 <body class="locked">
@@ -435,17 +453,14 @@ h1{font-size:26px}
   </div>
 </div>
 <div id="lock" role="dialog" aria-modal="true" aria-labelledby="ltitle">
-  <div class="win lockwin">
-    <div class="bar"><span id="ltitle">Locked.exe</span><b><i>x</i></b></div>
-    <div class="body">
-      <svg width="48" height="56" viewBox="0 0 48 56" aria-hidden="true"><path d="M12 24V16a12 12 0 0 1 24 0v8" fill="none" stroke="#000" stroke-width="5"/><rect x="4" y="24" width="40" height="28" fill="#f5c400" stroke="#000" stroke-width="3"/><circle cx="24" cy="36" r="4" fill="#000"/><rect x="22" y="38" width="4" height="9" fill="#000"/></svg>
-      <h2>This site is locked</h2>
-      <p>Enter the passcode to open it.</p>
-      <label for="pc" style="position:absolute;left:-9999px">Passcode</label>
-      <input id="pc" type="password" inputmode="numeric" pattern="[0-9]*" autocomplete="off" autocapitalize="off" maxlength="12">
-      <p id="lerr" role="alert"></p>
-      <button class="btn" id="lbtn" type="button">Unlock</button>
-    </div>
+  <div class="bsod">
+    <p class="bt"><span id="ltitle">&nbsp;Kyle Waldrop&nbsp;</span></p>
+    <p>A fatal exception 0E has occurred at 0028:C0034B23. The site has been locked.</p>
+    <p>*&nbsp; Enter the passcode to continue.<br>*&nbsp; You will lose nothing. It is only a lock.</p>
+    <label for="pc" style="position:absolute;left:-9999px">Passcode</label>
+    <div class="prow"><span aria-hidden="true">&gt;</span><input id="pc" type="password" inputmode="numeric" pattern="[0-9]*" autocomplete="off" autocapitalize="off" maxlength="12"></div>
+    <p id="lerr" role="alert"></p>
+    <p class="bc"><button id="lbtn" type="button">Press here to continue</button><span class="cur" aria-hidden="true">_</span></p>
   </div>
 </div>
 <div class="win pop" id="cp" role="dialog" aria-label="Coupon">
