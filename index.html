@@ -198,7 +198,11 @@ h1{font-size:26px}
 .tier{padding:8px 10px}
 @media (pointer:coarse){.dm .p{height:40px}}
 @media (min-width:820px){
- main{max-width:1060px;grid-template-columns:repeat(2,minmax(0,1fr));align-items:start}
+ main{max-width:1060px;grid-template-columns:repeat(2,minmax(0,1fr));align-items:stretch}
+ main>.win:not(.max){display:flex;flex-direction:column}
+ main>.win:not(.max)>.body{flex:1;display:flex;flex-direction:column}
+ main>.win:not(.max)>.body>.inset{flex:1}
+ main>.win.closed,main>.win.min{align-self:start}
  main>.desk,#beats,#licenses{grid-column:1/-1}
 }
 
