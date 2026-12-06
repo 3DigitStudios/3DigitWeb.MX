@@ -37,7 +37,7 @@ body.menuopen{overflow:hidden}
 #rg:focus{outline:none}
 #rg:focus-visible::-webkit-slider-thumb{box-shadow:0 0 0 1px var(--ink),0 0 0 5px var(--line)}
 #rg:focus-visible::-moz-range-thumb{box-shadow:0 0 0 1px var(--ink),0 0 0 5px var(--line)}
-.tag{display:inline-block;font-size:11px;letter-spacing:2px;text-transform:uppercase;border:1px solid var(--ink);padding:2px 7px;margin-left:12px;vertical-align:middle;text-decoration:none!important;line-height:1.4}
+.tag{display:block;width:max-content;max-width:100%;font-size:11px;letter-spacing:2px;text-transform:uppercase;border:1px solid var(--ink);padding:2px 7px;margin:8px 0 0;text-decoration:none!important;line-height:1.4}
 .ticks{display:flex;justify-content:space-between;max-width:360px;font-size:11px;letter-spacing:1px;margin:0 0 4px;padding:0 4px}
 .price{font-size:28px;margin:0 0 12px}
 ul{list-style:none;margin:0;padding:0}
@@ -182,12 +182,12 @@ var beats=[
    pad.appendChild(lic("3-Beat Bundle - $25","Any 3 beats on a Basic Lease"));
    pad.appendChild(el("p","txt","Credit: Prod. by Kyle Waldrop."))}],
   ["Free course",function(pad){
-   pad.appendChild(el("p","txt","In progress. A course on the basics of making music. When it is out, you will pay what you want, from $0 to $15. Free is always fine."));
+   pad.appendChild(el("p","txt","Temporarily unavailable. A course on the basics of making music. Pay what you want, from $0 to $15. Free is always fine."));
    var pr=el("p","price","$5"),r=document.createElement("input");r.type="range";r.min=0;r.max=15;r.step=1;r.value=5;r.id="rg";r.setAttribute("aria-label","Your price");
    var go=el("a","b","Pay $5 and get the course");go.href="#";var note=el("p","note");note.setAttribute("role","status");
    function upd(){var v=+r.value;r.style.setProperty("--p",(v/15*100)+"%");pr.textContent=v===0?"Free":"$"+v;go.textContent=v===0?"Get the course free":"Pay $"+v+" and get the course"}
-   r.oninput=upd;upd();go.onclick=function(e){e.preventDefault();note.textContent="Still in progress. Check back soon."};
-   var tk=el("div","ticks");["$0","$5","$10","$15"].forEach(function(t){tk.appendChild(el("span",null,t))});pad.appendChild(pr);pad.appendChild(r);pad.appendChild(tk);var row=el("div","row");row.style.marginTop="10px";row.appendChild(go);pad.appendChild(row);pad.appendChild(note)},"in progress"],
+   r.oninput=upd;upd();go.onclick=function(e){e.preventDefault();note.textContent="Temporarily unavailable. Check back soon."};
+   var tk=el("div","ticks");["$0","$5","$10","$15"].forEach(function(t){tk.appendChild(el("span",null,t))});pad.appendChild(pr);pad.appendChild(r);pad.appendChild(tk);var row=el("div","row");row.style.marginTop="10px";row.appendChild(go);pad.appendChild(row);pad.appendChild(note)},"temporarily unavailable"],
   ["Donate",function(pad){
    pad.appendChild(el("p","txt","Donations help me keep making beats and free resources. Any amount helps. You choose the amount on the next page, from $1 to $500."));
    var row=el("div","row");row.appendChild(link("Donate","https://donate.stripe.com/test_aFa28q2074TZfLJ5CSes000"));pad.appendChild(row)}],
