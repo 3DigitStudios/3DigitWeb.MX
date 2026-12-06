@@ -4,11 +4,10 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Kyle Waldrop | Beats</title>
+<meta name="color-scheme" content="light">
 <meta name="description" content="Beats by Kyle Waldrop.">
 <style>
-:root{--ink:#000;--bg:#fff;--line:#bbb;--mono:"Courier New",ui-monospace,Menlo,Consolas,monospace}
-@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--ink:#fff;--bg:#000;--line:#555}}
-:root[data-theme="dark"]{--ink:#fff;--bg:#000;--line:#555}
+:root{color-scheme:light;--ink:#000;--bg:#fff;--line:#bbb;--mono:"Courier New",ui-monospace,Menlo,Consolas,monospace}
 *{box-sizing:border-box}
 html{-webkit-text-size-adjust:100%}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 var(--mono);-webkit-tap-highlight-color:transparent;padding:calc(28px + env(safe-area-inset-top,0px)) 20px calc(28px + env(safe-area-inset-bottom,0px))}
@@ -197,17 +196,9 @@ var beats=[
   ["Contact",function(pad){
    pad.appendChild(el("p","txt","Send me a message and I will write back."));
    var row=el("div","row");row.appendChild(link("Contact form","https://tally.so/r/Yjao65"));row.appendChild(link("Instagram","https://www.instagram.com/prodby_kw"));pad.appendChild(row);
-   var p=el("p","txt");p.style.marginTop="14px";var a=el("a",null,"kwaldrop244@gmail.com");a.href="mailto:kwaldrop244@gmail.com";p.appendChild(a);pad.appendChild(p)}],
-  ["Settings",function(pad){
-   pad.appendChild(el("p","txt","Theme"));
-   var row=el("div","row"),btns=[];
-   [["Auto","auto"],["Light","light"],["Dark","dark"]].forEach(function(o){var b=el("button","b",o[0]);b.type="button";b.onclick=function(){setTheme(o[1]);paint()};row.appendChild(b);btns.push([b,o[1]])});
-   function paint(){var t=cur();btns.forEach(function(x){x[0].setAttribute("aria-pressed",x[1]===t?"true":"false")})}
-   paint();pad.appendChild(row)}]
+   var p=el("p","txt");p.style.marginTop="14px";var a=el("a",null,"kwaldrop244@gmail.com");a.href="mailto:kwaldrop244@gmail.com";p.appendChild(a);pad.appendChild(p)}]
  ];
- function cur(){try{return localStorage.getItem("kw-theme")||"auto"}catch(e){return"auto"}}
- function setTheme(t){var h=document.documentElement;if(t==="auto")h.removeAttribute("data-theme");else h.setAttribute("data-theme",t);try{localStorage.setItem("kw-theme",t)}catch(e){}}
- var t0=cur();if(t0!=="auto")document.documentElement.setAttribute("data-theme",t0);
+ try{localStorage.removeItem("kw-theme")}catch(e){}
  function setRow(i,on){var r=rows[i];r.li.classList.toggle("open",on);r.btn.setAttribute("aria-expanded",on?"true":"false");if(on)r.pop.removeAttribute("aria-hidden");else r.pop.setAttribute("aria-hidden","true");[].forEach.call(r.pop.querySelectorAll("button,a,input"),function(x){x.tabIndex=on?0:-1})}
  sec.forEach(function(sx,i){
   var li=el("li"),btn=el("button","name",sx[0]),pop=el("div","pop"),inner=el("div"),pad=el("div","pad");
