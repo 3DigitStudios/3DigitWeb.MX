@@ -53,6 +53,10 @@ footer{margin-top:44px;font-size:12px;letter-spacing:2px;text-transform:uppercas
 footer a{color:var(--ink);margin-right:20px}
 @media (prefers-reduced-motion:reduce){.pop{transition:none}}
 
+.sig{position:fixed;right:calc(14px + env(safe-area-inset-right,0px));bottom:calc(10px + env(safe-area-inset-bottom,0px));width:120px;height:auto;color:var(--ink);opacity:.9;pointer-events:none;z-index:10}
+body{padding-bottom:calc(84px + env(safe-area-inset-bottom,0px))}
+.sig path{stroke-width:3.6}
+.sig path:last-of-type{stroke-width:2.6}
 /* lock */
 #lock{position:fixed;inset:0;z-index:100;background:#0000aa;color:#fff;display:flex;align-items:center;justify-content:center;padding:16px;overflow:hidden;font:16px/1.5 var(--mono);overscroll-behavior:contain}
 #lock.off{display:none}
@@ -79,6 +83,18 @@ footer a{color:var(--ink);margin-right:20px}
   <ul id="list"></ul>
   <footer><a href="https://www.instagram.com/prodby_kw" target="_blank" rel="noopener">Instagram</a><a href="https://tally.so/r/Yjao65" target="_blank" rel="noopener">Contact</a></footer>
 </main>
+
+<svg class="sig" viewBox="0 0 270 96" role="img" aria-label="QueueTip"><g fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+<path d="M44 26C30 14 6 26 10 44C14 62 44 58 48 38C50 26 40 20 30 24"/>
+<path d="M36 46C48 56 56 66 72 62C80 58 72 44 76 38C75 50 77 58 85 58C91 58 93 48 94 38C93 50 94 58 101 58C104 58 105 52 106 48C118 48 118 38 111 38C103 38 102 58 112 58C117 58 120 55 122 52"/>
+<path d="M128 38C127 50 129 58 137 58C143 58 145 48 146 38C145 50 146 58 153 58C155 58 157 52 158 48C170 48 170 38 163 38C155 38 154 58 164 58C169 58 172 55 176 52"/>
+<path d="M184 19C196 16 214 18 227 13"/>
+<path d="M206 17C204 34 201 50 198 59C197 65 203 62 208 56"/>
+<path d="M217 42C216 50 217 56 223 58"/>
+<path d="M236 41C233 55 231 66 231 77"/>
+<path d="M232 45C247 36 257 48 247 56C241 60 233 57 233 52"/>
+<path d="M22 79C84 86 164 84 252 71" stroke-width="1.8"/>
+</g><circle cx="218" cy="31" r="2.2" fill="currentColor"/></svg>
 
 <div id="menu" role="dialog" aria-modal="true" aria-label="Menu" hidden>
   <div class="in">
