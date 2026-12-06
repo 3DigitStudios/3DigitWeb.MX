@@ -6,13 +6,29 @@
 <title>Kyle Waldrop | Beats</title>
 <meta name="description" content="Beats by Kyle Waldrop.">
 <style>
-:root{--ink:#000;--bg:#fff;--mono:"Courier New",ui-monospace,Menlo,Consolas,monospace}
+:root{--ink:#000;--bg:#fff;--line:#bbb;--mono:"Courier New",ui-monospace,Menlo,Consolas,monospace}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--ink:#fff;--bg:#000;--line:#555}}
+:root[data-theme="dark"]{--ink:#fff;--bg:#000;--line:#555}
 *{box-sizing:border-box}
 html{-webkit-text-size-adjust:100%}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 var(--mono);-webkit-tap-highlight-color:transparent;padding:calc(28px + env(safe-area-inset-top,0px)) 20px calc(28px + env(safe-area-inset-bottom,0px))}
 body.locked{overflow:hidden}
 main{max-width:760px;margin:0 auto}
-header{font-size:12px;letter-spacing:3px;text-transform:uppercase;margin:0 0 44px}
+header,.mh{display:flex;justify-content:space-between;align-items:center;font-size:12px;letter-spacing:3px;text-transform:uppercase;margin:0 0 30px;min-height:44px}
+.dots{background:none;border:0;color:var(--ink);width:44px;height:44px;margin:0 -12px 0 0;display:flex;align-items:center;justify-content:center;cursor:pointer;-webkit-appearance:none;appearance:none;border-radius:0;touch-action:manipulation}
+.dots svg{display:block}
+.dots:focus-visible{outline:2px solid var(--ink);outline-offset:-4px}
+#menu{position:fixed;inset:0;z-index:50;background:var(--bg);overflow:auto;overscroll-behavior:contain;padding:calc(28px + env(safe-area-inset-top,0px)) 20px calc(28px + env(safe-area-inset-bottom,0px))}
+#menu[hidden]{display:none}
+#menu .in{max-width:760px;margin:0 auto}
+body.menuopen{overflow:hidden}
+.txt{font-size:14px;margin:0 0 14px;max-width:560px}
+.txt a{color:var(--ink)}
+.b[aria-pressed="true"]{background:var(--ink);color:var(--bg)}
+.lic{font-size:14px;margin:0 0 12px}
+.lic b{display:block;font-weight:bold}
+#rg{width:100%;max-width:360px;display:block;margin:6px 0 4px;accent-color:var(--ink)}
+.price{font-size:28px;margin:0 0 12px}
 ul{list-style:none;margin:0;padding:0}
 li{border-top:1px solid var(--ink)}
 li:last-child{border-bottom:1px solid var(--ink)}
@@ -30,7 +46,7 @@ li.open .pop{grid-template-rows:1fr}
 .b:hover{background:var(--ink);color:var(--bg)}
 @media (hover:none){.b:hover{background:var(--bg);color:var(--ink)}}
 .b:active{background:var(--ink);color:var(--bg)}
-.bar{height:1px;background:#bbb;margin:16px 0 0;position:relative}
+.bar{height:1px;background:var(--line);margin:16px 0 0;position:relative}
 .bar i{position:absolute;left:0;top:-1px;height:3px;width:0;background:var(--ink)}
 .note{font-size:12px;margin:10px 0 0;min-height:18px}
 footer{margin-top:44px;font-size:12px;letter-spacing:2px;text-transform:uppercase}
@@ -59,10 +75,17 @@ footer a{color:var(--ink);margin-right:20px}
 </head>
 <body class="locked">
 <main id="mainc" inert>
-  <header>Kyle Waldrop</header>
+  <header><span>Kyle Waldrop</span><button class="dots" id="dots" type="button" aria-label="Menu" aria-haspopup="dialog" aria-expanded="false"><svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true"><circle cx="4" cy="12" r="2.2" fill="currentColor"/><circle cx="12" cy="12" r="2.2" fill="currentColor"/><circle cx="20" cy="12" r="2.2" fill="currentColor"/></svg></button></header>
   <ul id="list"></ul>
   <footer><a href="https://www.instagram.com/prodby_kw" target="_blank" rel="noopener">Instagram</a><a href="https://tally.so/r/Yjao65" target="_blank" rel="noopener">Contact</a></footer>
 </main>
+
+<div id="menu" role="dialog" aria-modal="true" aria-label="Menu" hidden>
+  <div class="in">
+    <div class="mh"><span>Kyle Waldrop</span><button class="dots" id="mx" type="button" aria-label="Close menu"><svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5l14 14M19 5L5 19" stroke="currentColor" stroke-width="2" fill="none"/></svg></button></div>
+    <ul id="mlist"></ul>
+  </div>
+</div>
 
 <div id="lock" role="dialog" aria-modal="true" aria-labelledby="ltitle">
   <div class="bsod">
@@ -131,6 +154,60 @@ var beats=[
  document.getElementById("lbtn").onclick=go;
  pc.onkeydown=function(e){if(e.key==="Enter"){e.preventDefault();go()}};
  pc.focus();
+})();
+
+// menu
+(function(){
+ var menu=document.getElementById("menu"),dots=document.getElementById("dots"),mx=document.getElementById("mx"),ml=document.getElementById("mlist"),mainc=document.getElementById("mainc"),curM=-1,rows=[];
+ function el(t,c,x){var e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e}
+ function link(txt,href){var a=el("a","b",txt);a.href=href;a.target="_blank";a.rel="noopener";return a}
+ function lic(t,d){var p=el("p","lic");p.appendChild(el("b",null,t));p.appendChild(document.createTextNode(d));return p}
+ var sec=[
+  ["Licenses",function(pad){
+   pad.appendChild(lic("Basic Lease - $10","MP3 / up to 10,000 streams / non-profit use"));
+   pad.appendChild(lic("Premium Lease - $25","WAV + MP3 / up to 100,000 streams / music video allowed"));
+   pad.appendChild(lic("Exclusive - $100+","WAV + stems / unlimited streams / beat removed from the store"));
+   pad.appendChild(lic("3-Beat Bundle - $25","Any 3 beats on a Basic Lease"));
+   pad.appendChild(el("p","txt","Credit: Prod. by Kyle Waldrop."))}],
+  ["Free course",function(pad){
+   pad.appendChild(el("p","txt","A course on the basics of making music. Pay what you want, from $0 to $15. Free is always fine."));
+   var pr=el("p","price","$5"),r=document.createElement("input");r.type="range";r.min=0;r.max=15;r.step=1;r.value=5;r.id="rg";r.setAttribute("aria-label","Your price");
+   var go=el("a","b","Pay $5 and get the course");go.href="#";var note=el("p","note");note.setAttribute("role","status");
+   function upd(){var v=+r.value;pr.textContent=v===0?"Free":"$"+v;go.textContent=v===0?"Get the course free":"Pay $"+v+" and get the course"}
+   r.oninput=upd;go.onclick=function(e){e.preventDefault();note.textContent="The course is not out yet."};
+   pad.appendChild(pr);pad.appendChild(r);var row=el("div","row");row.style.marginTop="10px";row.appendChild(go);pad.appendChild(row);pad.appendChild(note)}],
+  ["Donate",function(pad){
+   pad.appendChild(el("p","txt","Donations help me keep making beats and free resources. Any amount helps. You choose the amount on the next page, from $1 to $500."));
+   var row=el("div","row");row.appendChild(link("Donate","https://donate.stripe.com/test_aFa28q2074TZfLJ5CSes000"));pad.appendChild(row)}],
+  ["Custom order",function(pad){
+   pad.appendChild(el("p","txt","A custom beat, mixing or mastering. Fill out the form and I will email you a quote."));
+   var row=el("div","row");row.appendChild(link("Order a custom beat","https://tally.so/r/PROvXB"));pad.appendChild(row)}],
+  ["Contact",function(pad){
+   pad.appendChild(el("p","txt","Send me a message and I will write back."));
+   var row=el("div","row");row.appendChild(link("Contact form","https://tally.so/r/Yjao65"));row.appendChild(link("Instagram","https://www.instagram.com/prodby_kw"));pad.appendChild(row);
+   var p=el("p","txt");p.style.marginTop="14px";var a=el("a",null,"kwaldrop244@gmail.com");a.href="mailto:kwaldrop244@gmail.com";p.appendChild(a);pad.appendChild(p)}],
+  ["Settings",function(pad){
+   pad.appendChild(el("p","txt","Theme"));
+   var row=el("div","row"),btns=[];
+   [["Auto","auto"],["Light","light"],["Dark","dark"]].forEach(function(o){var b=el("button","b",o[0]);b.type="button";b.onclick=function(){setTheme(o[1]);paint()};row.appendChild(b);btns.push([b,o[1]])});
+   function paint(){var t=cur();btns.forEach(function(x){x[0].setAttribute("aria-pressed",x[1]===t?"true":"false")})}
+   paint();pad.appendChild(row)}]
+ ];
+ function cur(){try{return localStorage.getItem("kw-theme")||"auto"}catch(e){return"auto"}}
+ function setTheme(t){var h=document.documentElement;if(t==="auto")h.removeAttribute("data-theme");else h.setAttribute("data-theme",t);try{localStorage.setItem("kw-theme",t)}catch(e){}}
+ var t0=cur();if(t0!=="auto")document.documentElement.setAttribute("data-theme",t0);
+ function setRow(i,on){var r=rows[i];r.li.classList.toggle("open",on);r.btn.setAttribute("aria-expanded",on?"true":"false");if(on)r.pop.removeAttribute("aria-hidden");else r.pop.setAttribute("aria-hidden","true");[].forEach.call(r.pop.querySelectorAll("button,a,input"),function(x){x.tabIndex=on?0:-1})}
+ sec.forEach(function(sx,i){
+  var li=el("li"),btn=el("button","name",sx[0]),pop=el("div","pop"),inner=el("div"),pad=el("div","pad");
+  btn.type="button";btn.setAttribute("aria-expanded","false");btn.setAttribute("aria-controls","m"+i);pop.id="m"+i;pop.setAttribute("aria-hidden","true");
+  sx[1](pad);inner.appendChild(pad);pop.appendChild(inner);li.appendChild(btn);li.appendChild(pop);ml.appendChild(li);
+  rows.push({li:li,btn:btn,pop:pop});setRow(i,false);
+  btn.onclick=function(){if(curM===i){setRow(i,false);curM=-1;return}if(curM>-1)setRow(curM,false);curM=i;setRow(i,true)}
+ });
+ function openM(){menu.hidden=false;document.body.classList.add("menuopen");mainc.setAttribute("inert","");dots.setAttribute("aria-expanded","true");menu.scrollTop=0;mx.focus()}
+ function closeM(){menu.hidden=true;document.body.classList.remove("menuopen");if(!document.body.classList.contains("locked"))mainc.removeAttribute("inert");dots.setAttribute("aria-expanded","false");dots.focus()}
+ dots.onclick=openM;mx.onclick=closeM;
+ document.addEventListener("keydown",function(e){if(e.key==="Escape"&&!menu.hidden)closeM()});
 })();
 </script>
 </body>
