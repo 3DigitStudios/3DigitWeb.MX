@@ -27,7 +27,17 @@ body.menuopen{overflow:hidden}
 .b[aria-pressed="true"]{background:var(--ink);color:var(--bg)}
 .lic{font-size:14px;margin:0 0 12px}
 .lic b{display:block;font-weight:bold}
-#rg{width:100%;max-width:360px;display:block;margin:6px 0 4px;accent-color:var(--ink)}
+#rg{-webkit-appearance:none;appearance:none;display:block;width:100%;max-width:360px;height:36px;margin:4px 0 0;background:transparent;cursor:pointer;border-radius:0;--p:33.3%}
+#rg::-webkit-slider-runnable-track{height:2px;background:linear-gradient(to right,var(--ink) var(--p),var(--line) var(--p))}
+#rg::-webkit-slider-thumb{-webkit-appearance:none;appearance:none;width:24px;height:24px;margin-top:-11px;border-radius:50%;background:var(--ink);border:6px solid var(--bg);box-shadow:0 0 0 1px var(--ink);transition:transform .12s}
+#rg:active::-webkit-slider-thumb{transform:scale(1.15)}
+#rg::-moz-range-track{height:2px;background:var(--line)}
+#rg::-moz-range-progress{height:2px;background:var(--ink)}
+#rg::-moz-range-thumb{width:12px;height:12px;border-radius:50%;background:var(--ink);border:6px solid var(--bg);box-shadow:0 0 0 1px var(--ink)}
+#rg:focus{outline:none}
+#rg:focus-visible::-webkit-slider-thumb{box-shadow:0 0 0 1px var(--ink),0 0 0 5px var(--line)}
+#rg:focus-visible::-moz-range-thumb{box-shadow:0 0 0 1px var(--ink),0 0 0 5px var(--line)}
+.ticks{display:flex;justify-content:space-between;max-width:360px;font-size:11px;letter-spacing:1px;margin:0 0 4px;padding:0 4px}
 .price{font-size:28px;margin:0 0 12px}
 ul{list-style:none;margin:0;padding:0}
 li{border-top:1px solid var(--ink)}
@@ -174,9 +184,9 @@ var beats=[
    pad.appendChild(el("p","txt","A course on the basics of making music. Pay what you want, from $0 to $15. Free is always fine."));
    var pr=el("p","price","$5"),r=document.createElement("input");r.type="range";r.min=0;r.max=15;r.step=1;r.value=5;r.id="rg";r.setAttribute("aria-label","Your price");
    var go=el("a","b","Pay $5 and get the course");go.href="#";var note=el("p","note");note.setAttribute("role","status");
-   function upd(){var v=+r.value;pr.textContent=v===0?"Free":"$"+v;go.textContent=v===0?"Get the course free":"Pay $"+v+" and get the course"}
-   r.oninput=upd;go.onclick=function(e){e.preventDefault();note.textContent="The course is not out yet."};
-   pad.appendChild(pr);pad.appendChild(r);var row=el("div","row");row.style.marginTop="10px";row.appendChild(go);pad.appendChild(row);pad.appendChild(note)}],
+   function upd(){var v=+r.value;r.style.setProperty("--p",(v/15*100)+"%");pr.textContent=v===0?"Free":"$"+v;go.textContent=v===0?"Get the course free":"Pay $"+v+" and get the course"}
+   r.oninput=upd;upd();go.onclick=function(e){e.preventDefault();note.textContent="The course is not out yet."};
+   var tk=el("div","ticks");["$0","$5","$10","$15"].forEach(function(t){tk.appendChild(el("span",null,t))});pad.appendChild(pr);pad.appendChild(r);pad.appendChild(tk);var row=el("div","row");row.style.marginTop="10px";row.appendChild(go);pad.appendChild(row);pad.appendChild(note)}],
   ["Donate",function(pad){
    pad.appendChild(el("p","txt","Donations help me keep making beats and free resources. Any amount helps. You choose the amount on the next page, from $1 to $500."));
    var row=el("div","row");row.appendChild(link("Donate","https://donate.stripe.com/test_aFa28q2074TZfLJ5CSes000"));pad.appendChild(row)}],
